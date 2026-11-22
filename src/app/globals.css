@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — "Scholar" theme
+   ink   : deep teal-black (authority, focus)
+   brand : teal (growth, trust)
+   gold  : warm saffron-gold (achievement)
+   paper : warm cream background
+------------------------------------------------------------------- */
+@theme {
+  --color-ink-950: #04161a;
+  --color-ink-900: #082429;
+  --color-ink-800: #0d3238;
+  --color-ink-700: #144249;
+  --color-ink-600: #1e5560;
+  --color-ink-500: #4c6569;
+  --color-ink-400: #7b9093;
+  --color-ink-300: #a9b8ba;
+
+  --color-brand-50: #edfaf7;
+  --color-brand-100: #d2f3eb;
+  --color-brand-200: #a6e6d7;
+  --color-brand-300: #6ed1bd;
+  --color-brand-400: #36b59e;
+  --color-brand-500: #149a84;
+  --color-brand-600: #0b7c6b;
+  --color-brand-700: #0c6358;
+  --color-brand-800: #0e4f47;
+
+  --color-gold-50: #fff8e8;
+  --color-gold-100: #fdecc2;
+  --color-gold-200: #fbd98a;
+  --color-gold-300: #f8c255;
+  --color-gold-400: #f3a92c;
+  --color-gold-500: #e08d14;
+  --color-gold-600: #bf6d0c;
+
+  --color-paper: #fbf8f2;
+  --color-sand-100: #f4eee3;
+  --color-sand-200: #e9e0d0;
+  --color-sand-300: #d9ccb6;
+
+  --font-sans: var(--font-jakarta), var(--font-tamil), ui-sans-serif, system-ui, "Nirmala UI", sans-serif;
+  --font-display: var(--font-fraunces), var(--font-tamil-serif), Georgia, "Nirmala UI", serif;
+
+  --shadow-soft: 0 1px 2px rgb(8 36 41 / 0.04), 0 8px 24px -8px rgb(8 36 41 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(8 36 41 / 0.05), 0 24px 48px -16px rgb(8 36 41 / 0.25);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-ping-slow: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html[lang="ta"] {
+    line-height: 1.75;
+  }
+  html[lang="ta"] :is(h1, h2, h3) {
+    line-height: 1.35;
+  }
+  ::selection {
+    background: var(--color-gold-200);
+    color: var(--color-ink-900);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle graph-paper texture */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(8 36 41 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(8 36 41 / 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+@utility bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+@utility bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+}
+@utility select-arrow {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234c6569' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px;
+}
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 40%, transparent);
+}
+
+/* Scroll reveal (progressive enhancement: content stays visible without JS) */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal][data-visible] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
