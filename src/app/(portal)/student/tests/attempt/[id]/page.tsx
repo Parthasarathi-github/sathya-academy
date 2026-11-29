@@ -33,6 +33,10 @@ async function Attempt({ params }: { params: PageProps<"/student/tests/attempt/[
   }));
 
   const deadline = test.durationMin ? attempt.startedAt.getTime() + test.durationMin * 60_000 : null;
+  const bookmarks = await prisma.bookmark.findMany({
+    where: { userId: user.id, questionId: { in: questions.map((q) => q.id) } },
+    select: { questionId: true },
+  });
 
   return (
     <TestRunner
@@ -42,6 +46,9 @@ async function Attempt({ params }: { params: PageProps<"/student/tests/attempt/[
       initialLeft={msUntil(deadline)}
       questions={questions}
       initialAnswers={parseAnswers(attempt.answers)}
+      bookmarked={bookmarks.map((b) => b.questionId)}
+      marksPerQ={test.marksPerQ}
+      negative={test.negative}
     />
   );
 }

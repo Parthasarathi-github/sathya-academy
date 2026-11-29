@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PageSkeleton } from "@/components/portal/PortalShell";
 import { PdfViewer } from "@/components/portal/student-media";
+import { recordActivity } from "@/lib/activity";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 
@@ -16,11 +17,19 @@ async function Read({ params }: { params: PageProps<"/student/materials/[id]">["
     ? await prisma.material.findFirst({ where: { id, topic: { course: user.course ?? "" } }, include: { topic: true } })
     : null;
   if (!material) notFound();
+  await Promise.all([
+    prisma.materialView.upsert({
+      where: { userId_materialId: { userId: user.id, materialId: material.id } },
+      create: { userId: user.id, materialId: material.id },
+      update: {},
+    }),
+    recordActivity(user.id),
+  ]);
 
   return (
     <>
-      <Link href="/student/materials" className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-ink-500 hover:text-ink-900">
-        ← All PDFs
+      <Link href={`/student/learn/chapter/${material.topicId}`} className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-ink-500 hover:text-ink-900">
+        ← {material.topic.title}
       </Link>
       <p className="text-xs font-semibold uppercase tracking-wide text-gold-600">{material.topic.title}</p>
       <h1 className="mb-5 mt-1 font-display text-2xl font-semibold text-ink-900">{material.title}</h1>

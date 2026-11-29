@@ -1,7 +1,7 @@
 import { formatDate } from "@/components/portal/admin-ui";
 import { isRecent } from "@/lib/content";
 
-type Notice = { id: number; title: string; body: string; createdAt: Date };
+type Notice = { id: number; title: string; body: string; createdAt: Date; pinned?: boolean };
 
 const URL_RE = /(https?:\/\/[^\s]+)/g;
 
@@ -31,6 +31,9 @@ export function NoticeList({ notices, action }: { notices: Notice[]; action?: (n
             <div className="min-w-0">
               <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-ink-900">
                 {n.title}
+                {n.pinned && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-ink-900 px-2 py-0.5 text-[10px] font-bold uppercase text-gold-300">📌 Pinned</span>
+                )}
                 {isRecent(n.createdAt, 3) && <span className="rounded-full bg-gold-100 px-2 py-0.5 text-[10px] font-bold uppercase text-gold-600">New</span>}
               </p>
               <p className="mt-0.5 text-xs text-ink-400">{formatDate(n.createdAt)}</p>

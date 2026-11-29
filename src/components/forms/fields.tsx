@@ -48,8 +48,8 @@ export function TextField(
   );
 }
 
-export function TextArea(props: BaseProps & { defaultValue?: string; rows?: number }) {
-  const { name, error, required, defaultValue, rows = 3 } = props;
+export function TextArea(props: BaseProps & { defaultValue?: string; rows?: number; maxLength?: number }) {
+  const { name, error, required, defaultValue, rows = 3, maxLength = 1000 } = props;
   const id = `${name}-${useId()}`;
   return (
     <Wrapper {...props} id={id}>
@@ -59,7 +59,7 @@ export function TextArea(props: BaseProps & { defaultValue?: string; rows?: numb
         rows={rows}
         required={required}
         defaultValue={defaultValue}
-        maxLength={1000}
+        maxLength={maxLength}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         className={inputClass}

@@ -8,6 +8,7 @@ import { UploadMaterialForm } from "@/components/portal/content-forms";
 import { AdminAction } from "@/components/portal/forms";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { chapterLabel } from "@/lib/syllabus";
 
 export const metadata: Metadata = { title: "PDFs" };
 
@@ -17,7 +18,7 @@ async function Materials({ searchParams }: { searchParams: PageProps<"/admin/mat
   const topics = await prisma.topic.findMany({
     where: { course },
     orderBy: { position: "asc" },
-    include: { materials: { orderBy: { createdAt: "asc" } } },
+    include: { materials: { orderBy: { createdAt: "asc" } }, unit: { select: { title: true, subject: { select: { title: true } } } } },
   });
 
   return (
@@ -29,10 +30,10 @@ async function Materials({ searchParams }: { searchParams: PageProps<"/admin/mat
         <h2 className="mb-5 font-display text-lg font-semibold text-ink-900">Upload a PDF</h2>
         {topics.length === 0 ? (
           <p className="text-sm text-ink-500">
-            First <Link href={`/admin/topics?course=${course}`} className="font-semibold text-brand-700 underline">add a topic</Link> for this course.
+            First <Link href={`/admin/topics?course=${course}`} className="font-semibold text-brand-700 underline">add a chapter</Link> for this course.
           </p>
         ) : (
-          <UploadMaterialForm topics={topics.map((t) => ({ value: String(t.id), label: t.title }))} />
+          <UploadMaterialForm topics={topics.map((t) => ({ value: String(t.id), label: chapterLabel(t) }))} />
         )}
       </Card>
 
@@ -45,7 +46,7 @@ async function Materials({ searchParams }: { searchParams: PageProps<"/admin/mat
             .filter((t) => t.materials.length > 0)
             .map((t) => (
               <div key={t.id} className="mt-5">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-400">{t.title}</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-400">{chapterLabel(t)}</h3>
                 <ul className="mt-1 divide-y divide-sand-200">
                   {t.materials.map((m) => (
                     <li key={m.id} className="flex flex-wrap items-center justify-between gap-3 py-2.5">

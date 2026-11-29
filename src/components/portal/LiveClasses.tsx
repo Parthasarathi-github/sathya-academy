@@ -26,7 +26,7 @@ export async function LiveClasses({ course }: { course: string | null }) {
               <p className="text-xs text-ink-500">{formatDate(l.startsAt)}</p>
             </div>
             <a
-              href={l.url}
+              href={`/student/live/${l.id}`}
               target="_blank"
               rel="noopener noreferrer"
               className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold ${on ? "bg-red-600 text-white" : "bg-ink-900 text-white"}`}

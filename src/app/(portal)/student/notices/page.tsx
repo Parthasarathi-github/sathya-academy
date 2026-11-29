@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Notices" };
 
 async function Notices() {
   const user = await requireUser("STUDENT");
-  const notices = await prisma.announcement.findMany({ where: { course: user.course ?? "" }, orderBy: { createdAt: "desc" }, take: 100 });
+  const notices = await prisma.announcement.findMany({ where: { course: user.course ?? "" }, orderBy: [{ pinned: "desc" }, { createdAt: "desc" }], take: 100 });
 
   return (
     <>

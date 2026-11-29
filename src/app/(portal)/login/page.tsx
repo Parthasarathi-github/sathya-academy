@@ -49,7 +49,7 @@ export default function LoginPage() {
             ))}
           </ul>
         </div>
-        <p className="relative text-sm text-white/40">Online coaching · TNPSC · SSC · RRB · Banking · Police · TET</p>
+        <p className="relative text-sm text-white/40">Online coaching · TNPSC · SSC · RRB · TNUSRB · TET</p>
       </aside>
 
       <main className="flex flex-col justify-center px-5 py-12 sm:px-12">

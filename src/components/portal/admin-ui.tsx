@@ -1,18 +1,18 @@
 import Link from "next/link";
 import { courses } from "@/content/site";
-import { prisma } from "@/lib/db";
+import { chapterOptions } from "@/lib/syllabus";
 
 export const courseName = (slug: string | null) => courses.find((c) => c.slug === slug)?.name.en ?? slug ?? "—";
 
-/** The other courses (and their topics) for "also add to" choices on common classes and notices. */
+/** The other courses (and their chapters) for "also add to" choices on common classes and notices. */
 export async function otherCourses(current: string) {
-  const topics = await prisma.topic.findMany({ where: { course: { not: current } }, orderBy: { position: "asc" }, select: { id: true, title: true, course: true } });
+  const chapters = await chapterOptions({ not: current });
   return courses
     .filter((c) => c.slug !== current)
     .map((c) => ({
       slug: c.slug,
       name: c.name.en,
-      topics: topics.filter((t) => t.course === c.slug).map((t) => ({ value: String(t.id), label: t.title })),
+      topics: chapters.filter((t) => t.course === c.slug).map(({ value, label }) => ({ value, label })),
     }));
 }
 

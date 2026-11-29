@@ -19,7 +19,7 @@ function Watermark({ text }: { text: string }) {
   );
 }
 
-export function VideoPlayer({ videoKey, title, watermark }: { videoKey: string; title: string; watermark: string }) {
+export function VideoPlayer({ src, title, watermark }: { src: string; title: string; watermark: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [full, setFull] = useState(false);
 
@@ -29,7 +29,7 @@ export function VideoPlayer({ videoKey, title, watermark }: { videoKey: string; 
     return () => document.removeEventListener("fullscreenchange", onChange);
   }, []);
 
-  // YouTube's own fullscreen (fs=0) is disabled: it would hide the watermark. Ours wraps the overlay too.
+  // The player's own fullscreen is blocked (no "fullscreen" in allow): it would hide the watermark. Ours wraps the overlay too.
   async function toggleFull() {
     if (document.fullscreenElement) return document.exitFullscreen();
     await box.current?.requestFullscreen?.().catch(() => {});
@@ -40,7 +40,7 @@ export function VideoPlayer({ videoKey, title, watermark }: { videoKey: string; 
     <div>
       <div ref={box} onContextMenu={(e) => e.preventDefault()} className={`relative overflow-hidden bg-black ${full ? "h-full w-full" : "aspect-video rounded-2xl"}`}>
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${videoKey}?rel=0&modestbranding=1&playsinline=1&fs=0&iv_load_policy=3`}
+          src={src}
           title={title}
           allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
           referrerPolicy="strict-origin-when-cross-origin"
@@ -80,7 +80,11 @@ export function PdfViewer({ url, watermark }: { url: string; watermark: string }
       try {
         const pdfjs = await import("pdfjs-dist");
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
-        task = pdfjs.getDocument({ url, withCredentials: true });
+        const link = await fetch(`${url}?link=1`, { cache: "no-store" });
+        if (!link.ok) throw new Error("No access");
+        const { url: fileUrl } = (await link.json()) as { url: string };
+        if (cancelled) return;
+        task = pdfjs.getDocument({ url: fileUrl, withCredentials: fileUrl.startsWith("/") });
         doc = await task.promise;
         if (cancelled) return;
         setPageCount(doc.numPages);

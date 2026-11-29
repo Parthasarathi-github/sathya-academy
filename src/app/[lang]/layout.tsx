@@ -19,7 +19,7 @@ export const viewport: Viewport = { themeColor: "#082429" };
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const title = `${site.name[lang]} — Online Coaching for TNPSC, SSC, RRB, Banking, Police & TET`;
+  const title = `${site.name[lang]} — Online Coaching for TNPSC, SSC, RRB, TNUSRB & TET`;
   return {
     metadataBase: new URL(site.url),
     title: { default: title, template: `%s | ${site.name[lang]}` },

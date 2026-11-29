@@ -163,6 +163,15 @@ const paths = {
       <path d="M5 19h14" />
     </>
   ),
+  bookmark: <path d="M6 4h12v17l-6-4-6 4V4z" />,
+  flag: <path d="M5 21V4m0 0h11l-2 4 2 4H5" />,
+  flame: <path d="M12 21c-3.9 0-7-2.8-7-6.6 0-3.1 2-5.2 3.6-7 .3 1.8 1.3 3 2.4 3.4C11 7 12.6 4.6 15 3c-.4 2.6.8 4.4 2 6 1.2 1.5 2 3.2 2 5.4 0 3.8-3.1 6.6-7 6.6z" />,
+  chat: <path d="M4 5h16v11H9l-5 4V5zM8 9h8M8 12h5" />,
+  edit: <path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4" />,
+  receipt: <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6M9 16h3" />,
+  refresh: <path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" />,
+  trophy: <path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4m-4 4h8m-6-4h4" />,
+  grid: <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />,
 } as const;
 
 export type IconName = keyof typeof paths;

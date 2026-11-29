@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { deleteAnnouncement } from "@/app/content-actions";
+import { deleteAnnouncement, toggleAnnouncementPin } from "@/app/content-actions";
 import { Card, PageSkeleton, PageTitle } from "@/components/portal/PortalShell";
 import { CourseTabs, otherCourses, selectedCourse } from "@/components/portal/admin-ui";
 import { AnnouncementForm } from "@/components/portal/content-forms";
@@ -15,7 +15,7 @@ async function Notices({ searchParams }: { searchParams: PageProps<"/admin/notic
   await requireUser("ADMIN");
   const course = await selectedCourse(searchParams);
   const [notices, others] = await Promise.all([
-    prisma.announcement.findMany({ where: { course }, orderBy: { createdAt: "desc" }, take: 100 }),
+    prisma.announcement.findMany({ where: { course }, orderBy: [{ pinned: "desc" }, { createdAt: "desc" }], take: 100 }),
     otherCourses(course),
   ]);
 
@@ -37,7 +37,10 @@ async function Notices({ searchParams }: { searchParams: PageProps<"/admin/notic
           <NoticeList
             notices={notices}
             action={(n) => (
-              <div className="shrink-0 text-xs">
+              <div className="flex shrink-0 gap-3 text-xs">
+                <AdminAction action={toggleAnnouncementPin} id={n.id}>
+                  {n.pinned ? "Unpin" : "Pin"}
+                </AdminAction>
                 <AdminAction action={deleteAnnouncement} id={n.id} confirmText="Delete this notice? (Only for this course.)">
                   Delete
                 </AdminAction>

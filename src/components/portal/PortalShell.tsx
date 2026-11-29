@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { Icon, type IconName } from "@/components/icons";
 import { Avatar, LogoMark } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
+import { PageHelp } from "./PageHelp";
 import { PortalNav, type PortalNavItem } from "./PortalNav";
 
 function LogoutButton({ compact = false }: { compact?: boolean }) {
@@ -64,9 +65,9 @@ export function PortalShell({
   );
 
   return (
-    <div className="min-h-screen lg:pl-64">
+    <div className="min-h-screen lg:pl-64 print:pl-0">
       {/* Laptop / desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-ink-950 px-4 py-6 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col bg-ink-950 px-4 py-6 lg:flex print:hidden">
         <div className="px-2">{brand(true)}</div>
         <nav className="mt-10 flex-1" aria-label={`${title} navigation`}>
           <PortalNav items={items} variant="sidebar" />
@@ -80,7 +81,7 @@ export function PortalShell({
       </aside>
 
       {/* Mobile / tablet top bar */}
-      <header className="sticky top-0 z-30 border-b border-sand-200 bg-paper/90 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-30 border-b border-sand-200 bg-paper/90 backdrop-blur lg:hidden print:hidden">
         <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {brand(false)}
           <div className="flex items-center gap-2">
@@ -97,12 +98,17 @@ export function PortalShell({
         )}
       </header>
 
-      <main className={`mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10 ${mobileNav === "bottom" ? "pb-28 lg:pb-10" : ""}`}>{children}</main>
+      <main className={`mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10 ${mobileNav === "bottom" ? "pb-28 lg:pb-10" : ""}`}>
+        <Suspense fallback={null}>
+          <PageHelp />
+        </Suspense>
+        {children}
+      </main>
 
       {mobileNav === "bottom" && (
         <nav
           aria-label={`${title} navigation`}
-          className="fixed inset-x-0 bottom-0 z-30 border-t border-sand-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-sand-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden print:hidden"
         >
           <PortalNav items={items} variant="bottom" />
         </nav>
@@ -175,6 +181,45 @@ export function PageSkeleton() {
         ))}
       </div>
       <div className="h-64 rounded-3xl bg-sand-100" />
+    </div>
+  );
+}
+
+export function ProgressBar({ value, label, tone = "brand", className = "" }: { value: number; label: string; tone?: "brand" | "gold" | "red"; className?: string }) {
+  const v = Math.max(0, Math.min(100, value));
+  const bar = tone === "gold" ? "bg-gold-400" : tone === "red" ? "bg-red-500" : "bg-brand-500";
+  return (
+    <div className={`h-2 overflow-hidden rounded-full bg-sand-200 ${className}`} role="progressbar" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
+      <div className={`h-full rounded-full ${bar}`} style={{ width: `${v}%` }} />
+    </div>
+  );
+}
+
+export function EmptyState({ icon, text, children }: { icon: IconName; text: string; children?: ReactNode }) {
+  return (
+    <div className="grid place-items-center rounded-3xl border border-dashed border-sand-300 px-6 py-10 text-center">
+      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gold-50 text-gold-600">
+        <Icon name={icon} className="h-6 w-6" />
+      </span>
+      <p className="mt-3 max-w-sm text-sm text-ink-500">{text}</p>
+      {children && <div className="mt-4">{children}</div>}
+    </div>
+  );
+}
+
+export function BackLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link href={href} className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-ink-500 hover:text-ink-900">
+      ← {children}
+    </Link>
+  );
+}
+
+export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
+  return (
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <h2 className="font-display text-lg font-semibold text-ink-900">{children}</h2>
+      {action}
     </div>
   );
 }

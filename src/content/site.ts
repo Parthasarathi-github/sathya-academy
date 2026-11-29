@@ -8,6 +8,7 @@
  */
 import type { IconName } from "@/components/icons";
 import type { Bi } from "@/lib/i18n";
+import { type ExamDetail, policeExams, rrbExams, sscExams, tetExams, tnpscExams } from "./exams";
 
 
 export const site = {
@@ -18,8 +19,8 @@ export const site = {
     ta: "அரசு வேலைக்கான உங்கள் நம்பகமான பாதை",
   } as Bi,
   description: {
-    en: "Sathya Academy — affordable online coaching for TNPSC, SSC, RRB, Banking, Police and TET exams. Video lessons you can watch anytime, a complete question bank, online mock tests and progress tracking — learn from anywhere in Tamil Nadu.",
-    ta: "சத்யா அகாடமி — TNPSC, SSC, RRB, வங்கி, காவல்துறை மற்றும் TET தேர்வுகளுக்கு குறைந்த கட்டணத்தில் ஆன்லைன் பயிற்சி. எப்போது வேண்டுமானாலும் பார்க்கக்கூடிய வீடியோ வகுப்புகள், முழுமையான வினா வங்கி, ஆன்லைன் மாதிரித் தேர்வுகள் மற்றும் முன்னேற்றக் கண்காணிப்பு — தமிழ்நாட்டின் எந்த இடத்திலிருந்தும் படிக்கலாம்.",
+    en: "Sathya Academy — affordable online coaching for TNPSC, SSC, RRB, TNUSRB / Uniform Services and TET exams. Video lessons you can watch anytime, a complete question bank, online mock tests and progress tracking — learn from anywhere in Tamil Nadu.",
+    ta: "சத்யா அகாடமி — TNPSC, SSC, RRB, TNUSRB / சீருடைப் பணிகள் மற்றும் TET தேர்வுகளுக்கு குறைந்த கட்டணத்தில் ஆன்லைன் பயிற்சி. எப்போது வேண்டுமானாலும் பார்க்கக்கூடிய வீடியோ வகுப்புகள், முழுமையான வினா வங்கி, ஆன்லைன் மாதிரித் தேர்வுகள் மற்றும் முன்னேற்றக் கண்காணிப்பு — தமிழ்நாட்டின் எந்த இடத்திலிருந்தும் படிக்கலாம்.",
   } as Bi,
   url: "https://www.sathyaacademy.in", // TODO: real domain
   contact: {
@@ -113,6 +114,7 @@ export type Course = {
   pattern: Bi[];
   syllabus: Bi[];
   features: Bi[];
+  details?: ExamDetail[];
 };
 
 const commonFeatures: Bi[] = [
@@ -130,17 +132,20 @@ export const courses: Course[] = [
     icon: "landmark",
     name: { en: "TNPSC", ta: "TNPSC" },
     summary: {
-      en: "Group 1, Group 2/2A, Group 4 & VAO coaching in Tamil and English medium.",
-      ta: "குரூப் 1, குரூப் 2/2A, குரூப் 4 & VAO பயிற்சி — தமிழ் மற்றும் ஆங்கில வழியில்.",
+      en: "Group I, II/IIA, III-A, IV & VAO, Executive Officer, Engineering, Jailor and Departmental exams — in Tamil and English medium.",
+      ta: "குரூப் I, II/IIA, III-A, IV & VAO, செயல் அலுவலர், பொறியியல், சிறை அலுவலர் மற்றும் துறைத் தேர்வுகள் — தமிழ் மற்றும் ஆங்கில வழியில்.",
     },
     description: {
       en: "Complete preparation for Tamil Nadu Public Service Commission exams — from fundamentals to full-length mock tests, with special focus on Tamil, Tamil Nadu history & culture and current affairs.",
       ta: "தமிழ்நாடு அரசுப் பணியாளர் தேர்வாணையத் தேர்வுகளுக்கான முழுமையான பயிற்சி — அடிப்படையிலிருந்து முழு மாதிரித் தேர்வுகள் வரை, தமிழ், தமிழக வரலாறு & பண்பாடு மற்றும் நடப்பு நிகழ்வுகளுக்கு சிறப்பு கவனம்.",
     },
-    exams: ["Group 1", "Group 2 / 2A", "Group 4 & VAO"],
+    exams: ["Group I", "Group II / IIA", "Group III-A", "Group IV & VAO", "Executive Officer", "Engineering Services", "Jailor", "Departmental Exams"],
+    details: tnpscExams,
     eligibility: [
-      { en: "Group 4 / VAO: SSLC (10th) pass", ta: "குரூப் 4 / VAO: 10ஆம் வகுப்பு தேர்ச்சி" },
-      { en: "Group 1, 2 & 2A: Any degree", ta: "குரூப் 1, 2 & 2A: ஏதேனும் ஒரு பட்டம்" },
+      { en: "Group IV / VAO: SSLC (10th) pass", ta: "குரூப் IV / VAO: 10ஆம் வகுப்பு தேர்ச்சி" },
+      { en: "Group III-A: 10th / 12th pass", ta: "குரூப் III-A: 10ஆம் / 12ஆம் வகுப்பு தேர்ச்சி" },
+      { en: "Group I, II & IIA, Jailor, Executive Officer: Degree", ta: "குரூப் I, II & IIA, சிறை அலுவலர், செயல் அலுவலர்: பட்டம்" },
+      { en: "Engineering Services: Degree in Engineering", ta: "பொறியியல் பணிகள்: பொறியியல் பட்டம்" },
       { en: "Age limits as per official notification", ta: "வயது வரம்பு அதிகாரப்பூர்வ அறிவிப்பின்படி" },
     ],
     pattern: [
@@ -168,18 +173,19 @@ export const courses: Course[] = [
     icon: "briefcase",
     name: { en: "SSC", ta: "SSC" },
     summary: {
-      en: "CGL, CHSL, MTS & GD Constable coaching for Central Government jobs.",
-      ta: "மத்திய அரசு வேலைக்கான CGL, CHSL, MTS & GD கான்ஸ்டபிள் பயிற்சி.",
+      en: "CGL, CHSL, MTS, Stenographer, CPO & GD Constable coaching for Central Government jobs.",
+      ta: "மத்திய அரசு வேலைக்கான CGL, CHSL, MTS, சுருக்கெழுத்தர், CPO & GD கான்ஸ்டபிள் பயிற்சி.",
     },
     description: {
       en: "Staff Selection Commission exam coaching with strong focus on Quantitative Aptitude, Reasoning and English, plus speed and accuracy training through computer-based mock tests.",
       ta: "கணிதத் திறன், காரணவியல் மற்றும் ஆங்கிலத்தில் சிறப்பு கவனத்துடன் பணியாளர் தேர்வாணையத் தேர்வுப் பயிற்சி; கணினி வழி மாதிரித் தேர்வுகள் மூலம் வேகம் & துல்லியம்.",
     },
-    exams: ["CGL", "CHSL", "MTS", "GD Constable"],
+    exams: ["CGL", "CHSL", "MTS", "Stenographer", "CPO", "GD Constable"],
+    details: sscExams,
     eligibility: [
       { en: "MTS / GD: 10th pass", ta: "MTS / GD: 10ஆம் வகுப்பு தேர்ச்சி" },
-      { en: "CHSL: 12th pass", ta: "CHSL: 12ஆம் வகுப்பு தேர்ச்சி" },
-      { en: "CGL: Any degree", ta: "CGL: ஏதேனும் ஒரு பட்டம்" },
+      { en: "CHSL / Stenographer: 12th pass", ta: "CHSL / சுருக்கெழுத்தர்: 12ஆம் வகுப்பு தேர்ச்சி" },
+      { en: "CGL / CPO: Any degree", ta: "CGL / CPO: ஏதேனும் ஒரு பட்டம்" },
     ],
     pattern: [
       { en: "Computer-based tests (Tier 1 / Tier 2)", ta: "கணினி வழித் தேர்வுகள் (நிலை 1 / நிலை 2)" },
@@ -200,18 +206,18 @@ export const courses: Course[] = [
     icon: "train",
     name: { en: "RRB (Railway)", ta: "RRB (ரயில்வே)" },
     summary: {
-      en: "NTPC, Group D, ALP & JE coaching for Railway Recruitment Board exams.",
-      ta: "ரயில்வே தேர்வு வாரியத்தின் NTPC, குரூப் D, ALP & JE பயிற்சி.",
+      en: "NTPC & Group D coaching for Railway Recruitment Board exams.",
+      ta: "ரயில்வே தேர்வு வாரியத்தின் NTPC & குரூப் D பயிற்சி.",
     },
     description: {
       en: "Railway exam coaching covering Mathematics, Reasoning, General Science and General Awareness with topic-wise tests and full-length CBT mocks.",
       ta: "கணிதம், காரணவியல், பொது அறிவியல் மற்றும் பொது விழிப்புணர்வு உள்ளடக்கிய ரயில்வே தேர்வுப் பயிற்சி; பாட வாரியான தேர்வுகள் மற்றும் முழு கணினி வழி மாதிரித் தேர்வுகள்.",
     },
-    exams: ["NTPC", "Group D", "ALP", "JE"],
+    exams: ["NTPC", "Group D"],
+    details: rrbExams,
     eligibility: [
       { en: "Group D: 10th / ITI", ta: "குரூப் D: 10ஆம் வகுப்பு / ITI" },
       { en: "NTPC: 12th / Degree (as per post)", ta: "NTPC: 12ஆம் வகுப்பு / பட்டம் (பணிக்கேற்ப)" },
-      { en: "ALP / JE: ITI / Diploma / Engineering", ta: "ALP / JE: ITI / டிப்ளமோ / பொறியியல்" },
     ],
     pattern: [
       { en: "Computer-based tests (CBT 1 / CBT 2)", ta: "கணினி வழித் தேர்வுகள் (CBT 1 / CBT 2)" },
@@ -227,52 +233,23 @@ export const courses: Course[] = [
     features: commonFeatures,
   },
   {
-    slug: "banking",
-    icon: "bank",
-    name: { en: "Banking", ta: "வங்கித் தேர்வுகள்" },
-    summary: {
-      en: "IBPS & SBI PO / Clerk and RRB bank exam coaching.",
-      ta: "IBPS & SBI PO / கிளார்க் மற்றும் கிராம வங்கித் தேர்வுப் பயிற்சி.",
-    },
-    description: {
-      en: "Bank exam coaching with shortcut techniques for Quant and Reasoning, English practice and banking awareness, plus sectional and full-length online mocks.",
-      ta: "கணிதம் மற்றும் காரணவியலுக்கான குறுக்கு வழி முறைகள், ஆங்கிலப் பயிற்சி, வங்கி விழிப்புணர்வுடன் பகுதி வாரியான மற்றும் முழு ஆன்லைன் மாதிரித் தேர்வுகள்.",
-    },
-    exams: ["IBPS PO", "IBPS Clerk", "SBI PO", "SBI Clerk", "IBPS RRB"],
-    eligibility: [
-      { en: "Any degree", ta: "ஏதேனும் ஒரு பட்டம்" },
-      { en: "Age limits as per official notification", ta: "வயது வரம்பு அதிகாரப்பூர்வ அறிவிப்பின்படி" },
-    ],
-    pattern: [
-      { en: "Preliminary exam (online)", ta: "முதல்நிலைத் தேர்வு (ஆன்லைன்)" },
-      { en: "Main exam (online)", ta: "முதன்மைத் தேர்வு (ஆன்லைன்)" },
-      { en: "Interview for PO posts", ta: "PO பணிகளுக்கு நேர்காணல்" },
-    ],
-    syllabus: [
-      { en: "Quantitative Aptitude & Data Interpretation", ta: "கணிதத் திறன் & தரவு விளக்கம்" },
-      { en: "Reasoning Ability", ta: "காரணவியல் திறன்" },
-      { en: "English Language", ta: "ஆங்கில மொழி" },
-      { en: "General, Banking & Financial Awareness", ta: "பொது, வங்கி & நிதி விழிப்புணர்வு" },
-      { en: "Computer Aptitude", ta: "கணினித் திறன்" },
-    ],
-    features: [...commonFeatures, { en: "Interview guidance for PO", ta: "PO நேர்காணல் வழிகாட்டல்" }],
-  },
-  {
     slug: "police",
     icon: "shield",
-    name: { en: "Police (TNUSRB)", ta: "காவல்துறை (TNUSRB)" },
+    name: { en: "Uniform Services (TNUSRB)", ta: "சீருடைப் பணிகள் (TNUSRB)" },
     summary: {
-      en: "Police Constable & Sub-Inspector coaching with physical test guidance.",
-      ta: "காவலர் & உதவி ஆய்வாளர் பயிற்சி — உடற்தகுதித் தேர்வு வழிகாட்டலுடன்.",
+      en: "TNUSRB SI, Finger Print & Technical SI, DSP, Special Branch, SSC GD and Jailor coaching with physical test guidance.",
+      ta: "TNUSRB SI, விரல்ரேகை & தொழில்நுட்ப SI, DSP, சிறப்புப் பிரிவு, SSC GD மற்றும் சிறை அலுவலர் பயிற்சி — உடற்தகுதித் தேர்வு வழிகாட்டலுடன்.",
     },
     description: {
       en: "Coaching for Tamil Nadu Uniformed Services Recruitment Board exams — written exam preparation plus guidance for physical measurement and endurance tests.",
       ta: "தமிழ்நாடு சீருடைப் பணியாளர் தேர்வு வாரியத் தேர்வுகளுக்கான பயிற்சி — எழுத்துத் தேர்வுப் பயிற்சியுடன் உடல் அளவீடு மற்றும் உடற்தகுதித் தேர்வுக்கான வழிகாட்டல்.",
     },
-    exams: ["Grade II Police Constable", "Sub-Inspector (SI)", "Jail Warder", "Fireman"],
+    exams: ["TNUSRB SI", "Finger Print SI", "Technical SI", "Group I (DSP)", "Group II (Special Branch)", "SSC GD", "Jailor"],
+    details: policeExams,
     eligibility: [
-      { en: "Constable: 10th pass", ta: "காவலர்: 10ஆம் வகுப்பு தேர்ச்சி" },
-      { en: "Sub-Inspector: Any degree", ta: "உதவி ஆய்வாளர்: ஏதேனும் ஒரு பட்டம்" },
+      { en: "SSC GD: 10th pass", ta: "SSC GD: 10ஆம் வகுப்பு தேர்ச்சி" },
+      { en: "SI, DSP, Special Branch, Jailor: Any degree", ta: "SI, DSP, சிறப்புப் பிரிவு, சிறை அலுவலர்: ஏதேனும் ஒரு பட்டம்" },
+      { en: "Finger Print SI: Science degree; Technical SI: Diploma / Engineering in ECE", ta: "விரல்ரேகை SI: அறிவியல் பட்டம்; தொழில்நுட்ப SI: ECE டிப்ளமோ / பொறியியல்" },
       { en: "Physical standards as per notification", ta: "உடல் தகுதி அளவுகள் அறிவிப்பின்படி" },
     ],
     pattern: [
@@ -293,14 +270,15 @@ export const courses: Course[] = [
     icon: "graduation",
     name: { en: "TET", ta: "ஆசிரியர் தகுதித் தேர்வு (TET)" },
     summary: {
-      en: "TN TET Paper I & Paper II coaching for aspiring teachers.",
-      ta: "ஆசிரியராக விரும்புவோருக்கான TN TET தாள் I & தாள் II பயிற்சி.",
+      en: "TN TET Paper I coaching for aspiring teachers.",
+      ta: "ஆசிரியராக விரும்புவோருக்கான TN TET தாள் I பயிற்சி.",
     },
     description: {
       en: "Teacher Eligibility Test coaching with strong focus on Child Development & Pedagogy, languages and subject content, with regular model exams.",
       ta: "குழந்தை மேம்பாடு & கற்பித்தல் முறை, மொழிகள் மற்றும் பாட உள்ளடக்கத்தில் சிறப்பு கவனத்துடன் ஆசிரியர் தகுதித் தேர்வுப் பயிற்சி; தொடர் மாதிரித் தேர்வுகள்.",
     },
-    exams: ["Paper I (Classes 1–5)", "Paper II (Classes 6–8)"],
+    exams: ["Paper I"],
+    details: tetExams,
     eligibility: [
       { en: "Paper I: D.T.Ed / D.El.Ed", ta: "தாள் I: D.T.Ed / D.El.Ed" },
       { en: "Paper II: Degree with B.Ed", ta: "தாள் II: பட்டத்துடன் B.Ed" },
@@ -336,8 +314,8 @@ export const faculty: { name: string; subject: Bi; experience: Bi }[] = [
 export const achievers: { name: string; post: Bi; exam: string; year: number }[] = [
   { name: "Student Name 1", post: { en: "Junior Assistant", ta: "இளநிலை உதவியாளர்" }, exam: "TNPSC Group 4", year: 2025 },
   { name: "Student Name 2", post: { en: "Village Administrative Officer", ta: "கிராம நிர்வாக அலுவலர்" }, exam: "TNPSC VAO", year: 2025 },
-  { name: "Student Name 3", post: { en: "Grade II Police Constable", ta: "இரண்டாம் நிலைக் காவலர்" }, exam: "TNUSRB", year: 2024 },
-  { name: "Student Name 4", post: { en: "Clerk", ta: "கிளார்க்" }, exam: "IBPS Clerk", year: 2024 },
+  { name: "Student Name 3", post: { en: "Constable (BSF)", ta: "கான்ஸ்டபிள் (BSF)" }, exam: "SSC GD", year: 2024 },
+  { name: "Student Name 4", post: { en: "Sub-Inspector of Police", ta: "காவல் உதவி ஆய்வாளர்" }, exam: "TNUSRB SI", year: 2024 },
   { name: "Student Name 5", post: { en: "Assistant Section Officer", ta: "உதவி பிரிவு அலுவலர்" }, exam: "TNPSC Group 2", year: 2024 },
   { name: "Student Name 6", post: { en: "Group D", ta: "குரூப் D" }, exam: "RRB Group D", year: 2024 },
 ];
@@ -362,7 +340,7 @@ export const testimonials: { name: string; course: string; text: Bi }[] = [
   },
   {
     name: "Student Name 3",
-    course: "Police Constable",
+    course: "TNUSRB SI",
     text: {
       en: "Both written exam coaching and physical test guidance were excellent.",
       ta: "எழுத்துத் தேர்வுப் பயிற்சியும் உடற்தகுதித் தேர்வு வழிகாட்டலும் சிறப்பாக இருந்தன.",

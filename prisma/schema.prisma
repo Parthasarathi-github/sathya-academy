@@ -19,6 +19,7 @@ model Enquiry {
   message       String?
   language      String   @default("en")
   status        String   @default("NEW") // NEW | CONTACTED | DEMO_DONE | JOINED | CLOSED
+  followUpOn    DateTime? // next call date (set from a call note)
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -38,10 +39,23 @@ model Enrollment {
   course        String
   language      String    @default("en")
   status        String    @default("PENDING") // PENDING | CONTACTED | JOINED | CLOSED
+  followUpOn    DateTime?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
   @@index([status, createdAt])
+}
+
+// Admin's notes from calls with a lead (call-back or enrollment request).
+model LeadNote {
+  id        Int      @id @default(autoincrement())
+  kind      String // ENQUIRY | ENROLLMENT
+  leadId    Int
+  text      String
+  author    String
+  createdAt DateTime @default(now())
+
+  @@index([kind, leadId, createdAt])
 }
 
 // Portal accounts. Admins create student accounts after the call-back.
@@ -56,6 +70,11 @@ model User {
   active             Boolean   @default(true)
   mustChangePassword Boolean   @default(true)
   maxDevices         Int       @default(1) // students only; admins are not device-locked
+  email              String?
+  city               String?
+  feeTotal           Int       @default(0) // agreed course fee in rupees (0 = not set)
+  feeDueOn           DateTime? // next instalment date
+  adminNote          String    @default("")
   lastLoginAt        DateTime?
   createdAt          DateTime  @default(now())
   updatedAt          DateTime  @updatedAt
@@ -63,6 +82,14 @@ model User {
   devices            Device[]
   videoViews         VideoView[]
   attempts           Attempt[]
+  bookmarks          Bookmark[]
+  doubts             Doubt[]
+  payments           Payment[]
+  videoNotes         VideoNote[]
+  attendance         LiveAttendance[]
+  activity           Activity[]
+  materialViews      MaterialView[]
+  ownTests           Test[]    @relation("OwnTests")
 
   @@index([role, createdAt])
 }
@@ -70,10 +97,40 @@ model User {
 /* ---------- course content ---------- */
 // `course` fields hold a course slug from src/content/site.ts.
 
-// A course is split into ordered topics; classes, PDFs and questions belong to a topic.
+// A course is split into Subject → Unit → Chapter; classes, PDFs and questions belong to a chapter.
+// Syllabus tree: Subject → Unit → Chapter (the `Topic` table). Everything per course.
+// kind CURRENT_AFFAIRS = the monthly current-affairs section (units = years, chapters = months).
+model Subject {
+  id        Int      @id @default(autoincrement())
+  course    String
+  title     String
+  kind      String   @default("REGULAR") // REGULAR | CURRENT_AFFAIRS
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  units     Unit[]
+  tests     Test[]
+
+  @@index([course, position])
+}
+
+model Unit {
+  id        Int      @id @default(autoincrement())
+  subjectId Int
+  subject   Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  title     String
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  chapters  Topic[]
+
+  @@index([subjectId, position])
+}
+
+// A chapter. `position` is the order across the whole course (kept in sync by lib/syllabus renumber).
 model Topic {
   id        Int        @id @default(autoincrement())
   course    String
+  unitId    Int?
+  unit      Unit?      @relation(fields: [unitId], references: [id], onDelete: SetNull)
   title     String
   position  Int        @default(0)
   createdAt DateTime   @default(now())
@@ -81,8 +138,10 @@ model Topic {
   materials Material[]
   questions Question[]
   tests     Test[]
+  plan      StudyPlanItem[]
 
   @@index([course, position])
+  @@index([unitId])
 }
 
 // A recorded class. For now `key` is an (unlisted) YouTube video id.
@@ -96,6 +155,8 @@ model Video {
   classDate DateTime?
   createdAt DateTime    @default(now())
   views     VideoView[]
+  notes     VideoNote[]
+  doubts    Doubt[]
 
   @@index([topicId, createdAt])
 }
@@ -121,8 +182,36 @@ model Material {
   storedName String   @unique
   size       Int
   createdAt  DateTime @default(now())
+  views      MaterialView[]
 
   @@index([topicId, createdAt])
+}
+
+// First time a student opened a PDF (for the chapter checklist).
+model MaterialView {
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  materialId Int
+  material   Material @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  openedAt   DateTime @default(now())
+
+  @@id([userId, materialId])
+  @@index([materialId])
+}
+
+// Batch timetable: what is taught in which date range (optionally linked to a chapter).
+model StudyPlanItem {
+  id        Int      @id @default(autoincrement())
+  course    String
+  startsOn  DateTime
+  endsOn    DateTime
+  title     String
+  note      String   @default("")
+  topicId   Int?
+  topic     Topic?   @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+
+  @@index([course, startsOn])
 }
 
 // Current / upcoming live class link (Google Meet, Zoom, YouTube Live...).
@@ -130,11 +219,24 @@ model LiveClass {
   id        Int      @id @default(autoincrement())
   course    String
   title     String
-  url       String
-  startsAt  DateTime
-  createdAt DateTime @default(now())
+  url        String
+  startsAt   DateTime
+  createdAt  DateTime         @default(now())
+  attendance LiveAttendance[]
 
   @@index([course, startsAt])
+}
+
+// Recorded when a student taps "Join class".
+model LiveAttendance {
+  liveClassId Int
+  liveClass   LiveClass @relation(fields: [liveClassId], references: [id], onDelete: Cascade)
+  userId      Int
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  joinedAt    DateTime  @default(now())
+
+  @@id([liveClassId, userId])
+  @@index([userId])
 }
 
 // One MCQ with 4 options. Text is stored in English and/or Tamil.
@@ -149,26 +251,42 @@ model Question {
   answer        Int // 0–3
   explanationEn String         @default("")
   explanationTa String         @default("")
+  difficulty    String         @default("MEDIUM") // EASY | MEDIUM | HARD
   createdAt     DateTime       @default(now())
   tests         TestQuestion[]
+  bookmarks     Bookmark[]
 
   @@index([course, topicId])
 }
 
 model Test {
-  id          Int            @id @default(autoincrement())
-  course      String
-  topicId     Int?
-  topic       Topic?         @relation(fields: [topicId], references: [id], onDelete: SetNull)
-  title       String
-  mode        String         @default("EXAM") // EXAM (timed, answers after submit) | PRACTICE (answer shown at once)
-  durationMin Int?
-  published   Boolean        @default(false)
-  createdAt   DateTime       @default(now())
-  questions   TestQuestion[]
-  attempts    Attempt[]
+  id           Int            @id @default(autoincrement())
+  course       String
+  // CHAPTER (topicId) | SUBJECT (subjectId) | MOCK (full syllabus) | PYQ (previous-year paper)
+  kind         String         @default("CHAPTER")
+  topicId      Int?
+  topic        Topic?         @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  subjectId    Int?
+  subject      Subject?       @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  title        String
+  instructions String         @default("")
+  mode         String         @default("EXAM") // EXAM (timed, answers after submit) | PRACTICE (answer shown at once)
+  durationMin  Int?
+  marksPerQ    Float          @default(1)
+  negative     Float          @default(0) // marks deducted per wrong answer
+  opensAt      DateTime? // students can start only inside [opensAt, closesAt]
+  closesAt     DateTime?
+  maxAttempts  Int? // null = unlimited
+  published    Boolean        @default(false)
+  // Set for a student's own practice quiz (built from the bank / their mistakes); hidden from everyone else.
+  ownerId      Int?
+  owner        User?          @relation("OwnTests", fields: [ownerId], references: [id], onDelete: Cascade)
+  createdAt    DateTime       @default(now())
+  questions    TestQuestion[]
+  attempts     Attempt[]
 
   @@index([course, createdAt])
+  @@index([ownerId])
 }
 
 model TestQuestion {
@@ -190,8 +308,10 @@ model Attempt {
   startedAt   DateTime  @default(now())
   submittedAt DateTime?
   answers     String    @default("{}") // JSON: { [questionId]: chosen option 0–3 }
-  score       Int?
-  total       Int
+  score       Float? // marks after negative marking
+  correct     Int?
+  wrong       Int?
+  total       Int // number of questions
 
   @@index([userId, startedAt])
   @@index([testId])
@@ -228,7 +348,76 @@ model Announcement {
   course    String
   title     String
   body      String   @default("")
+  pinned    Boolean  @default(false)
   createdAt DateTime @default(now())
 
   @@index([course, createdAt])
+}
+
+/* ---------- learning tools ---------- */
+
+// Questions a student saved for revision.
+model Bookmark {
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId Int
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@id([userId, questionId])
+}
+
+// A student's private notes on a recorded class.
+model VideoNote {
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  videoId   Int
+  video     Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  body      String
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, videoId])
+}
+
+// Student question to the teacher, optionally about a class.
+model Doubt {
+  id         Int       @id @default(autoincrement())
+  userId     Int
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course     String
+  videoId    Int?
+  video      Video?    @relation(fields: [videoId], references: [id], onDelete: SetNull)
+  question   String
+  answer     String    @default("")
+  answeredAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([course, answeredAt])
+  @@index([userId, createdAt])
+}
+
+// Fee received (entered by the admin). The id doubles as the receipt number.
+model Payment {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  amount    Int // rupees
+  method    String   @default("CASH") // CASH | UPI | BANK | CARD
+  reference String   @default("")
+  note      String   @default("")
+  paidOn    DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId, paidOn])
+  @@index([paidOn])
+}
+
+// One row per student per study day (India date "YYYY-MM-DD") — powers streaks and "active today".
+model Activity {
+  userId Int
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  day    String
+
+  @@id([userId, day])
+  @@index([day])
 }

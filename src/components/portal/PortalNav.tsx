@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef } from "react";
 import { Icon, type IconName } from "@/components/icons";
 
-export type PortalNavItem = { href: string; label: string; icon: IconName };
+/** `bottom: false` hides an item from the 5-slot mobile tab bar (still shown in the sidebar). */
+export type PortalNavItem = { href: string; label: string; icon: IconName; bottom?: boolean };
 
 function isActive(pathname: string, href: string, rootHref: string) {
   return href === rootHref ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
@@ -55,9 +56,10 @@ function NavList({ items, variant, pathname }: NavProps & { pathname: string }) 
   }
 
   if (variant === "bottom") {
+    const tabs = items.filter((i) => i.bottom !== false);
     return (
-      <ul className="grid" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
-        {items.map((item) => {
+      <ul className="grid" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+        {tabs.map((item) => {
           const active = isActive(pathname, item.href, root);
           return (
             <li key={item.href}>
