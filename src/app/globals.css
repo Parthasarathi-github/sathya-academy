@@ -105,6 +105,30 @@
 @utility mask-fade-x {
   mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
+/* Phones: turn a card grid into a swipeable row (next card peeks in). Wider screens keep the grid. */
+@utility swipe {
+  @media (width < 40rem) {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    padding-bottom: 0.75rem;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    & > * {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
+    }
+    & > [data-reveal] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
 @utility mask-fade-b {
   mask-image: linear-gradient(to bottom, black 40%, transparent);
 }

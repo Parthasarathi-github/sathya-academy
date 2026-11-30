@@ -44,7 +44,7 @@ export default async function QuestionPapersPage({ params }: PageProps<"/[lang]/
       </PageHeader>
 
       <Section>
-        <div className="space-y-20">
+        <div className="space-y-14 sm:space-y-20">
           {paperGroups.map((g) => (
             <section key={g.course.slug} id={g.course.slug} className="scroll-mt-36">
               <div {...reveal()} className="flex flex-wrap items-end justify-between gap-4 border-b border-sand-200 pb-5">
@@ -65,7 +65,7 @@ export default async function QuestionPapersPage({ params }: PageProps<"/[lang]/
                 </Link>
               </div>
 
-              <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              <div className="swipe mt-6 sm:grid gap-4 sm:mt-8 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {g.exams.map((e, i) => (
                   <article
                     key={e.id}

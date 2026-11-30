@@ -17,8 +17,8 @@ export function Footer({ lang }: { lang: Locale }) {
       <div className="absolute -left-40 top-0 h-96 w-96 rounded-full bg-brand-500/15 blur-3xl" aria-hidden />
 
       {/* Closing call to action */}
-      <div className="relative mx-auto max-w-6xl px-5 pt-20">
-        <div className="flex flex-col items-start justify-between gap-8 border-b border-white/10 pb-14 lg:flex-row lg:items-end">
+      <div className="relative mx-auto max-w-6xl px-5 pt-14 sm:pt-20">
+        <div className="flex flex-col items-start justify-between gap-8 border-b border-white/10 pb-10 sm:pb-14 lg:flex-row lg:items-end">
           <h2 className="max-w-2xl font-display text-3xl font-semibold leading-tight text-white sm:text-5xl">
             {t.home.heroTitle.a}
             <span className="italic text-gold-300">{t.home.heroTitle.highlight}</span>
@@ -37,8 +37,8 @@ export function Footer({ lang }: { lang: Locale }) {
         </div>
       </div>
 
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
-        <div>
+      <div className="relative mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 sm:gap-10 sm:py-14 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+        <div className="col-span-2 sm:col-span-1">
           <div className="flex items-center gap-3">
             <LogoMark className="h-11 w-11 [&_rect]:fill-white/10" />
             <p className="font-display text-xl font-semibold text-white">{site.name[lang]}</p>
@@ -66,13 +66,14 @@ export function Footer({ lang }: { lang: Locale }) {
           links={[
             { href: href(lang, "/about"), label: t.nav.about },
             { href: href(lang, "/courses"), label: t.nav.courses },
+            { href: href(lang, "/question-papers"), label: t.nav.questionPapers },
             { href: href(lang, "/results"), label: t.nav.results },
             { href: href(lang, "/enroll"), label: t.nav.enroll },
             { href: href(lang, "/contact"), label: t.nav.contact },
           ]}
         />
         <FooterList title={t.footer.courses} links={courses.map((c) => ({ href: href(lang, `/courses/${c.slug}`), label: c.name[lang] }))} />
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <FooterTitle>{t.footer.contact}</FooterTitle>
           <address className="mt-5 space-y-3.5 text-sm not-italic">
             <p className="flex gap-3">

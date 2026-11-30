@@ -100,7 +100,7 @@ export function PageHeader({ eyebrow, title, subtitle, children }: { eyebrow?: s
 
 export function Section({ children, className = "", id }: { children: ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={`relative scroll-mt-24 py-20 sm:py-28 ${className}`}>
+    <section id={id} className={`relative scroll-mt-24 py-14 sm:py-28 ${className}`}>
       <div className="relative mx-auto max-w-6xl px-5">{children}</div>
     </section>
   );
@@ -123,7 +123,7 @@ export function SectionHeading({
 }) {
   const center = align === "center";
   return (
-    <div {...reveal()} className={`mb-12 flex flex-col gap-6 sm:mb-16 ${center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"}`}>
+    <div {...reveal()} className={`mb-8 flex flex-col gap-5 sm:mb-16 sm:gap-6 ${center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"}`}>
       <div className={center ? "max-w-2xl" : "max-w-2xl"}>
         {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
         <h2 className={`mt-4 font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-[2.75rem] ${tone === "light" ? "text-white" : "text-ink-900"}`}>

@@ -144,10 +144,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <div
               key={s.label.en}
               {...reveal(i * 80)}
-              className={`flex flex-col-reverse gap-1 py-10 sm:py-12 ${i % 2 === 1 ? "pl-6 sm:pl-10" : ""} ${i > 0 ? "lg:border-l lg:border-sand-200 lg:pl-10" : ""} ${i % 2 === 1 ? "border-l border-sand-200" : ""}`}
+              className={`flex flex-col-reverse gap-1 py-6 sm:py-12 ${i % 2 === 1 ? "pl-6 sm:pl-10" : ""} ${i > 0 ? "lg:border-l lg:border-sand-200 lg:pl-10" : ""} ${i % 2 === 1 ? "border-l border-sand-200" : ""}`}
             >
               <dt className="text-sm text-ink-500">{s.label[lang]}</dt>
-              <dd className="font-display text-4xl font-semibold text-ink-900 sm:text-5xl">
+              <dd className="font-display text-3xl font-semibold text-ink-900 sm:text-5xl">
                 {s.value.replace("+", "")}
                 <span className="text-gold-500">+</span>
               </dd>
@@ -169,7 +169,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </Link>
           }
         />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="swipe sm:grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {courses.map((c, i) => (
             <CourseCard key={c.slug} course={c} lang={lang} t={t} index={i} />
           ))}
@@ -189,7 +189,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </Link>
           }
         />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="swipe sm:grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {paperGroups.map((g, i) => (
             <article key={g.course.slug} {...reveal(i * 70)} className="flex flex-col rounded-[1.75rem] border border-sand-200 bg-paper p-6 shadow-soft">
               <div className="flex items-center gap-3">
@@ -224,17 +224,17 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       </Section>
 
       {/* ---------- Method ---------- */}
-      <section className="relative overflow-hidden bg-ink-900 py-20 text-white sm:py-28">
+      <section className="relative overflow-hidden bg-ink-900 py-14 text-white sm:py-28">
         <div className="bg-grid-light mask-fade-b absolute inset-0" aria-hidden />
         <div className="absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-brand-500/20 blur-3xl" aria-hidden />
         <div className="relative mx-auto max-w-6xl px-5">
           <SectionHeading eyebrow={h.eyebrow.method} title={h.methodTitle} subtitle={h.methodSubtitle} tone="light" />
-          <ol className="grid gap-px overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/10 lg:grid-cols-4">
             {h.method.map((m, i) => (
-              <li key={m.title} {...reveal(i * 100)} className="group relative bg-ink-900 p-8 transition hover:bg-ink-800">
-                <span className="font-display text-5xl font-semibold italic text-gold-300/90">0{i + 1}</span>
-                <h3 className="mt-8 font-display text-2xl font-semibold">{m.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/60">{m.text}</p>
+              <li key={m.title} {...reveal(i * 100)} className="group relative bg-ink-900 p-5 transition hover:bg-ink-800 sm:p-8">
+                <span className="font-display text-4xl font-semibold italic text-gold-300/90 sm:text-5xl">0{i + 1}</span>
+                <h3 className="mt-4 font-display text-xl font-semibold sm:mt-8 sm:text-2xl">{m.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-white/60 sm:mt-3 sm:text-sm">{m.text}</p>
                 <span className="absolute inset-x-8 bottom-0 h-px origin-left scale-x-0 bg-gold-300 transition-transform duration-500 group-hover:scale-x-100" />
               </li>
             ))}
@@ -245,14 +245,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       {/* ---------- Why us (bento) ---------- */}
       <Section>
         <SectionHeading eyebrow={h.eyebrow.why} title={h.whyTitle} align="center" />
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="swipe sm:grid gap-4 sm:gap-5 md:grid-cols-3">
           {whyChooseUs.map((w, i) => {
             const big = i === 0 || i === 5;
             return (
               <article
                 key={w.title.en}
                 {...reveal(i * 70)}
-                className={`group relative overflow-hidden rounded-[1.75rem] p-8 transition duration-300 hover:-translate-y-1 ${
+                className={`group relative overflow-hidden rounded-[1.75rem] p-7 transition sm:p-8 duration-300 hover:-translate-y-1 ${
                   big ? "bg-gradient-to-br from-brand-600 to-ink-800 text-white md:col-span-2" : "border border-sand-200 bg-white shadow-soft hover:shadow-lift"
                 }`}
               >
@@ -281,7 +281,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </Link>
           }
         />
-        <ol className="grid gap-5 md:grid-cols-3">
+        <ol className="swipe sm:grid gap-4 sm:gap-5 md:grid-cols-3">
           {t.enroll.steps.map((s, i) => (
             <li
               key={s}
@@ -312,7 +312,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </Link>
           }
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="swipe sm:grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {achievers.slice(0, 6).map((a, i) => (
             <AchieverCard key={a.name + a.exam} name={a.name} post={a.post[lang]} exam={a.exam} year={a.year} index={i} />
           ))}
@@ -322,7 +322,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       {/* ---------- Testimonials ---------- */}
       <Section className="bg-white">
         <SectionHeading eyebrow={h.eyebrow.testimonials} title={h.testimonialsTitle} align="center" />
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="swipe sm:grid gap-4 sm:gap-6 lg:grid-cols-3">
           {testimonials.map((tm, i) => (
             <TestimonialCard key={tm.name + tm.course} name={tm.name} course={tm.course} text={tm.text[lang]} index={i} featured={i === 0} />
           ))}
@@ -331,7 +331,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       {/* ---------- App ---------- */}
       <Section>
-        <div className="relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-gold-100 via-paper to-brand-50 px-6 py-14 sm:px-14">
+        <div className="relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-gold-100 via-paper to-brand-50 px-6 py-10 sm:px-14 sm:py-14">
           <div className="bg-grid absolute inset-0 opacity-70" aria-hidden />
           <div className="relative grid items-center gap-14 lg:grid-cols-2">
             <div {...reveal()}>
@@ -359,7 +359,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </div>
 
             {/* Phone mockup */}
-            <div {...reveal(150)} className="flex justify-center" aria-hidden>
+            <div {...reveal(150)} className="hidden justify-center sm:flex" aria-hidden>
               <div className="relative w-64 rotate-[4deg] rounded-[2.75rem] bg-ink-950 p-3 shadow-[0_40px_80px_-24px_rgb(4_22_26/0.55)]">
                 <div className="absolute left-1/2 top-5 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-ink-950" />
                 <div className="overflow-hidden rounded-[2.2rem] bg-paper">

@@ -86,9 +86,9 @@ async function Students({ searchParams }: { searchParams: PageProps<"/admin/stud
             defaultValue={q}
             placeholder="Search name, ID, phone, town…"
             aria-label="Search students"
-            className="min-w-0 flex-1 rounded-full border border-sand-300 bg-white px-4 py-2.5 text-sm focus:border-brand-500 focus:outline-none"
+            className="w-full min-w-0 rounded-full border border-sand-300 bg-white px-4 py-2.5 text-sm focus:border-brand-500 focus:outline-none sm:w-auto sm:flex-1"
           />
-          <select name="c" defaultValue={c} aria-label="Course" className="rounded-full border border-sand-300 bg-white px-3 py-2.5 text-sm">
+          <select name="c" defaultValue={c} aria-label="Course" className="min-w-0 flex-1 rounded-full border sm:flex-none border-sand-300 bg-white px-3 py-2.5 text-sm">
             <option value="">All courses</option>
             {courseOptions("en").map((o) => (
               <option key={o.value} value={o.value}>

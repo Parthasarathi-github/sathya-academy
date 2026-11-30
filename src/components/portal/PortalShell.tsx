@@ -6,7 +6,7 @@ import { Icon, type IconName } from "@/components/icons";
 import { Avatar, LogoMark } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { PageHelp } from "./PageHelp";
-import { PortalNav, type PortalNavItem } from "./PortalNav";
+import { MobileMenu, PortalNav, type PortalNavItem } from "./PortalNav";
 
 function LogoutButton({ compact = false }: { compact?: boolean }) {
   return (
@@ -30,7 +30,12 @@ function LogoutButton({ compact = false }: { compact?: boolean }) {
 async function UserCard({ tone }: { tone: "dark" | "light" }) {
   const user = await getCurrentUser();
   if (!user) return null;
-  if (tone === "light") return <Avatar name={user.name} size="sm" />;
+  if (tone === "light")
+    return (
+      <span className="hidden sm:block">
+        <Avatar name={user.name} size="sm" />
+      </span>
+    );
   return (
     <div className="flex items-center gap-3 px-2">
       <Avatar name={user.name} size="sm" />
@@ -58,7 +63,7 @@ export function PortalShell({
     <Link href={items[0]?.href ?? "/"} className="flex items-center gap-3">
       <LogoMark className="h-9 w-9" />
       <span className="leading-tight">
-        <span className={`block font-display text-lg font-semibold ${dark ? "text-white" : "text-ink-900"}`}>{site.name.en}</span>
+        <span className={`block whitespace-nowrap font-display font-semibold ${dark ? "text-lg text-white" : "text-base text-ink-900 sm:text-lg"}`}>{site.name.en}</span>
         <span className={`block text-[11px] font-medium uppercase tracking-[0.16em] ${dark ? "text-gold-300" : "text-gold-600"}`}>{title}</span>
       </span>
     </Link>
@@ -89,6 +94,7 @@ export function PortalShell({
               <UserCard tone="light" />
             </Suspense>
             <LogoutButton compact />
+            <MobileMenu items={items} title={title} />
           </div>
         </div>
         {mobileNav === "pills" && (

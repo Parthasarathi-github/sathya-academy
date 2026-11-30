@@ -40,7 +40,7 @@ async function Profile() {
           </p>
           <p className="mt-1 text-xs text-white/40">Joined {formatDay(user.createdAt)}</p>
         </div>
-        <div className="flex gap-6 text-center">
+        <div className="flex w-full gap-8 border-t border-white/10 pt-4 sm:w-auto sm:gap-6 sm:border-0 sm:pt-0 sm:text-center">
           <div>
             <p className="font-display text-2xl font-semibold text-gold-300">{streak.current}</p>
             <p className="text-xs text-white/50">day streak</p>
