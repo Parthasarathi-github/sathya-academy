@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/student",
     name: site.name.en,
-    short_name: site.name.en.split(" ")[0],
+    short_name: site.shortName,
     description: "Classes, tests and study materials for students.",
     start_url: "/student",
     scope: "/",

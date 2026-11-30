@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Icon, type IconName } from "@/components/icons";
+import { OpenHashDetails } from "@/components/OpenHashDetails";
 import { ArrowIcon, PageHeader, Section, buttonClass, courseOptions, reveal } from "@/components/ui";
 import { courses, getCourse, site } from "@/content/site";
 import { type ExamDetail, paperTotal } from "@/content/exams";
@@ -87,9 +88,10 @@ function ExamDetails({ details, lang, t }: { details: ExamDetail[]; lang: Locale
         {t.examDetails}
       </h2>
       <p className="mt-2 text-sm text-ink-500">{t.examDetailsText}</p>
+      <OpenHashDetails />
       <div className="mt-5 space-y-3">
         {details.map((d, i) => (
-          <details key={d.id} open={i === 0} className="group rounded-2xl border border-sand-200 bg-paper open:bg-white">
+          <details key={d.id} id={d.id} open={i === 0} className="group scroll-mt-36 rounded-2xl border border-sand-200 bg-paper open:bg-white">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-semibold text-ink-900 [&::-webkit-details-marker]:hidden">
               <span>{d.name[lang]}</span>
               <Icon name="plus" className="h-4 w-4 shrink-0 text-brand-700 transition-transform group-open:rotate-45" />

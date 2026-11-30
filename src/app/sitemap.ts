@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { paperExams } from "@/content/papers";
 import { policies } from "@/content/policies";
 import { courses, site } from "@/content/site";
 import { locales } from "@/lib/i18n";
@@ -9,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/courses",
     ...courses.map((c) => `/courses/${c.slug}`),
+    "/question-papers",
+    ...paperExams.map((e) => `/question-papers/${e.id}`),
     "/results",
     "/contact",
     "/enroll",

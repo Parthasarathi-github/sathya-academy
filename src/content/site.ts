@@ -12,22 +12,22 @@ import { type ExamDetail, policeExams, rrbExams, sscExams, tetExams, tnpscExams 
 
 
 export const site = {
-  name: { en: "Sathya Academy", ta: "சத்யா அகாடமி" } as Bi, // TODO: final name
-  shortName: "Sathya Academy",
+  name: { en: "SS Study Center", ta: "எஸ்.எஸ். ஸ்டடி சென்டர்" } as Bi, // TODO: final name
+  shortName: "SS Study Center",
   tagline: {
     en: "Your trusted path to a Government Job",
     ta: "அரசு வேலைக்கான உங்கள் நம்பகமான பாதை",
   } as Bi,
   description: {
-    en: "Sathya Academy — affordable online coaching for TNPSC, SSC, RRB, TNUSRB / Uniform Services and TET exams. Video lessons you can watch anytime, a complete question bank, online mock tests and progress tracking — learn from anywhere in Tamil Nadu.",
-    ta: "சத்யா அகாடமி — TNPSC, SSC, RRB, TNUSRB / சீருடைப் பணிகள் மற்றும் TET தேர்வுகளுக்கு குறைந்த கட்டணத்தில் ஆன்லைன் பயிற்சி. எப்போது வேண்டுமானாலும் பார்க்கக்கூடிய வீடியோ வகுப்புகள், முழுமையான வினா வங்கி, ஆன்லைன் மாதிரித் தேர்வுகள் மற்றும் முன்னேற்றக் கண்காணிப்பு — தமிழ்நாட்டின் எந்த இடத்திலிருந்தும் படிக்கலாம்.",
+    en: "SS Study Center, Dharmapuri — affordable online coaching for TNPSC, SSC, RRB, TNUSRB / Uniform Services and TET exams. Video lessons you can watch anytime, a complete question bank, online mock tests and progress tracking — learn from anywhere in Tamil Nadu.",
+    ta: "எஸ்.எஸ். ஸ்டடி சென்டர், தருமபுரி — TNPSC, SSC, RRB, TNUSRB / சீருடைப் பணிகள் மற்றும் TET தேர்வுகளுக்கு குறைந்த கட்டணத்தில் ஆன்லைன் பயிற்சி. எப்போது வேண்டுமானாலும் பார்க்கக்கூடிய வீடியோ வகுப்புகள், முழுமையான வினா வங்கி, ஆன்லைன் மாதிரித் தேர்வுகள் மற்றும் முன்னேற்றக் கண்காணிப்பு — தமிழ்நாட்டின் எந்த இடத்திலிருந்தும் படிக்கலாம்.",
   } as Bi,
-  url: "https://www.sathyaacademy.in", // TODO: real domain
+  url: "https://sathyaacademy.online",
   contact: {
     phone: "+91 90000 00000", // TODO
     phoneHref: "+919000000000", // TODO: same number, digits only with country code
     whatsapp: "919000000000", // TODO: digits only with country code (used for wa.me link)
-    email: "info@sathyaacademy.in", // TODO
+    email: "info@sathyaacademy.online", // TODO
     address: {
       en: "No. 1, Main Road, Dharmapuri, Tamil Nadu – 636701", // TODO
       ta: "எண் 1, மெயின் ரோடு, தருமபுரி, தமிழ்நாடு – 636701",
@@ -51,6 +51,18 @@ export const site = {
     { value: "100+", label: { en: "Mock Tests Every Year", ta: "ஆண்டுக்கு மாதிரித் தேர்வுகள்" } },
   ] as { value: string; label: Bi }[],
 };
+
+/**
+ * Exam boards shown on the home page. These are text badges, not official logos —
+ * government emblems/logos should only be used with permission.
+ */
+export const examBoards: { code: string; name: Bi; course: string }[] = [
+  { code: "TNPSC", name: { en: "Tamil Nadu Public Service Commission", ta: "தமிழ்நாடு அரசுப் பணியாளர் தேர்வாணையம்" }, course: "tnpsc" },
+  { code: "TNUSRB", name: { en: "TN Uniformed Services Recruitment Board", ta: "தமிழ்நாடு சீருடைப் பணியாளர் தேர்வு வாரியம்" }, course: "police" },
+  { code: "TN TRB", name: { en: "Teachers Recruitment Board · TET", ta: "ஆசிரியர் தேர்வு வாரியம் · TET" }, course: "tet" },
+  { code: "SSC", name: { en: "Staff Selection Commission", ta: "பணியாளர் தேர்வாணையம்" }, course: "ssc" },
+  { code: "RRB", name: { en: "Railway Recruitment Boards", ta: "ரயில்வே தேர்வு வாரியங்கள்" }, course: "rrb" },
+];
 
 export const whyChooseUs: { title: Bi; text: Bi; icon: IconName }[] = [
   {
@@ -235,7 +247,7 @@ export const courses: Course[] = [
   {
     slug: "police",
     icon: "shield",
-    name: { en: "Uniform Services (TNUSRB)", ta: "சீருடைப் பணிகள் (TNUSRB)" },
+    name: { en: "TNUSRB (Uniform Services)", ta: "TNUSRB (சீருடைப் பணிகள்)" },
     summary: {
       en: "TNUSRB SI, Finger Print & Technical SI, DSP, Special Branch, SSC GD and Jailor coaching with physical test guidance.",
       ta: "TNUSRB SI, விரல்ரேகை & தொழில்நுட்ப SI, DSP, சிறப்புப் பிரிவு, SSC GD மற்றும் சிறை அலுவலர் பயிற்சி — உடற்தகுதித் தேர்வு வழிகாட்டலுடன்.",
@@ -350,8 +362,8 @@ export const testimonials: { name: string; course: string; text: Bi }[] = [
 
 export const about = {
   intro: {
-    en: "Sathya Academy is an online coaching academy from Dharmapuri dedicated to helping students secure Government jobs. With video lessons you can watch anytime, a complete question bank and regular online tests, we make every student exam-ready — wherever they live, at fees every family can afford.",
-    ta: "சத்யா அகாடமி தருமபுரியைச் சேர்ந்த ஒரு ஆன்லைன் பயிற்சி நிறுவனம் — மாணவர்கள் அரசு வேலை பெற உதவுவதே எங்கள் குறிக்கோள். எப்போது வேண்டுமானாலும் பார்க்கக்கூடிய வீடியோ வகுப்புகள், முழுமையான வினா வங்கி மற்றும் தொடர் ஆன்லைன் தேர்வுகள் மூலம் ஒவ்வொரு மாணவரையும், அவர் எங்கிருந்தாலும், குறைந்த கட்டணத்தில் தேர்வுக்குத் தயார்படுத்துகிறோம்.",
+    en: "SS Study Center is a coaching centre from Dharmapuri dedicated to helping students secure Government jobs. With video lessons you can watch anytime, a complete question bank and regular online tests, we make every student exam-ready — wherever they live, at fees every family can afford.",
+    ta: "எஸ்.எஸ். ஸ்டடி சென்டர் தருமபுரியைச் சேர்ந்த ஒரு பயிற்சி மையம் — மாணவர்கள் அரசு வேலை பெற உதவுவதே எங்கள் குறிக்கோள். எப்போது வேண்டுமானாலும் பார்க்கக்கூடிய வீடியோ வகுப்புகள், முழுமையான வினா வங்கி மற்றும் தொடர் ஆன்லைன் தேர்வுகள் மூலம் ஒவ்வொரு மாணவரையும், அவர் எங்கிருந்தாலும், குறைந்த கட்டணத்தில் தேர்வுக்குத் தயார்படுத்துகிறோம்.",
   } as Bi,
   mission: {
     en: "To provide affordable, high-quality online coaching to rural and urban students so that every deserving aspirant gets a fair chance at a Government career.",

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Icon } from "@/components/icons";
 import { courseName, formatDay } from "@/components/portal/admin-ui";
 import { Card, EmptyState, PageSkeleton, PageTitle, SectionTitle } from "@/components/portal/PortalShell";
+import { site } from "@/content/site";
 import { requireUser } from "@/lib/auth";
 import { rupees } from "@/lib/content";
 import { prisma } from "@/lib/db";
@@ -74,7 +75,7 @@ async function Fees() {
                   <span className={`text-sm font-semibold ${d.f.overdue ? "text-red-600" : "text-gold-600"}`}>{rupees(d.f.balance)}</span>
                   {d.phone && (
                     <a
-                      href={`https://wa.me/91${d.phone}?text=${encodeURIComponent(`Hi ${d.name}, a gentle reminder from Sathya Academy: ${rupees(d.f.balance)} course fee is pending${d.f.dueOn ? ` (due ${formatDay(d.f.dueOn)})` : ""}. Thank you!`)}`}
+                      href={`https://wa.me/91${d.phone}?text=${encodeURIComponent(`Hi ${d.name}, a gentle reminder from ${site.shortName}: ${rupees(d.f.balance)} course fee is pending${d.f.dueOn ? ` (due ${formatDay(d.f.dueOn)})` : ""}. Thank you!`)}`}
                       target="_blank"
                       rel="noreferrer"
                       title="Send WhatsApp reminder"

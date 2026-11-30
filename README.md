@@ -32,7 +32,7 @@ Log in at `/login`. Everyone must set their own password on first login.
 | `src/content/site.ts` | **All centre content**: name, contact, courses, syllabus, faculty, results, testimonials |
 | `src/content/policies.ts` | Privacy / Terms / Refund policies |
 | `src/lib/dictionary.ts` | UI text (buttons, labels) in English and Tamil |
-| `src/app/[lang]/...` | Pages: home, about, courses, courses/[slug], results, contact, enroll, policies/[slug] |
+| `src/app/[lang]/...` | Pages: home, about, courses, courses/[slug], question-papers, question-papers/[exam], results, contact, enroll, policies/[slug]. Question-paper pages list every exam from `exams.ts` (via `src/content/papers.ts`); papers, tests and notes are locked — clicking shows an "Enroll to unlock" popup (real files live in the student portal) |
 | `src/app/actions.ts` | Form handling + validation (saves to SQLite) |
 | `src/app/(portal)/...` | Login, change-password, `student/*` and `admin/*` pages |
 | `src/app/portal-actions.ts` | Login/logout, password change, admin student management |

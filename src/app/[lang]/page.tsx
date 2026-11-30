@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { EnrollForm } from "@/components/forms/EnrollForm";
+import { Gopuram } from "@/components/Gopuram";
 import { Icon } from "@/components/icons";
 import {
   AchieverCard,
   ArrowIcon,
-  Avatar,
   CourseCard,
   Eyebrow,
   Section,
@@ -15,7 +16,8 @@ import {
   courseOptions,
   reveal,
 } from "@/components/ui";
-import { achievers, courses, site, testimonials, whyChooseUs } from "@/content/site";
+import { paperGroups } from "@/content/papers";
+import { achievers, courses, examBoards, site, testimonials, whyChooseUs } from "@/content/site";
 import { getDictionary } from "@/lib/dictionary";
 import { hasLocale, href } from "@/lib/i18n";
 
@@ -24,163 +26,116 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   if (!hasLocale(lang)) notFound();
   const t = getDictionary(lang);
   const h = t.home;
-  const exams = [...new Set(courses.flatMap((c) => c.exams))];
-  const featuredAchiever = achievers[0];
 
   return (
     <>
-      {/* ---------- Hero ---------- */}
+      {/* ---------- Hero: about us (left) + enrollment form (right) ---------- */}
       <section className="relative overflow-hidden">
         <div className="bg-grid mask-fade-b absolute inset-0" aria-hidden />
         <div className="absolute -left-40 top-10 h-[28rem] w-[28rem] rounded-full bg-brand-200/40 blur-3xl" aria-hidden />
         <div className="absolute -right-20 top-40 h-[24rem] w-[24rem] rounded-full bg-gold-200/50 blur-3xl" aria-hidden />
+        <Gopuram className="pointer-events-none absolute -bottom-2 left-[38%] hidden h-80 w-auto text-sand-300/70 lg:block" />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:pb-28 lg:pt-20">
-          <div>
+        <div className="relative mx-auto grid max-w-6xl items-start gap-12 px-5 pb-16 pt-10 sm:pt-14 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pb-24 lg:pt-16">
+          <div className="lg:pt-8">
             <p {...reveal()} className="inline-flex items-center gap-2.5 rounded-full border border-sand-300 bg-white/80 py-1.5 pl-2 pr-4 text-xs font-semibold text-ink-700 shadow-soft backdrop-blur">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping-slow absolute inline-flex h-full w-full rounded-full bg-gold-400" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-gold-500" />
               </span>
-              {h.heroTag} 2026 · {t.anytime}
+              {h.heroTag} 2026 · {h.location}
             </p>
 
-            <h1 {...reveal(80)} className="mt-7 font-display text-[2.6rem] font-semibold leading-[1.05] tracking-tight text-ink-900 sm:text-6xl lg:text-[4.1rem] [html[lang=ta]_&]:text-[2rem] [html[lang=ta]_&]:leading-[1.3] sm:[html[lang=ta]_&]:text-5xl lg:[html[lang=ta]_&]:text-[3.2rem]">
-              {h.heroTitle.a}
-              <span className="relative whitespace-nowrap italic text-brand-600">
-                {h.heroTitle.highlight}
+            <h1 {...reveal(80)} className="mt-7 font-display text-[2.6rem] font-semibold leading-[1.05] tracking-tight text-ink-900 sm:text-6xl lg:text-[3.6rem] [html[lang=ta]_&]:text-[2.1rem] [html[lang=ta]_&]:leading-[1.3] sm:[html[lang=ta]_&]:text-5xl">
+              <span className="relative inline-block">
+                {site.name[lang]}
                 <svg viewBox="0 0 300 16" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full text-gold-400" aria-hidden>
                   <path d="M3 11C70 4 150 2 297 8" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
                 </svg>
               </span>
-              {h.heroTitle.b}
             </h1>
-
-            <p {...reveal(160)} className="mt-7 max-w-xl text-base leading-relaxed text-ink-500 sm:text-lg">
-              {site.description[lang]}
+            <p {...reveal(120)} className="mt-6 font-display text-xl font-medium italic leading-snug text-brand-700 sm:text-2xl [html[lang=ta]_&]:not-italic">
+              {h.hero.subtitle}
             </p>
 
-            <div {...reveal(240)} className="mt-9 flex flex-wrap gap-3">
-              <a href="#demo" className={buttonClass("gold")}>
-                {t.cta.bookDemo}
-                <ArrowIcon />
-              </a>
-              <Link href={href(lang, "/courses")} className={buttonClass("outline")}>
-                {t.cta.allCourses}
-              </Link>
-            </div>
+            <p {...reveal(160)} className="mt-5 max-w-xl text-base leading-relaxed text-ink-500 sm:text-lg">
+              {h.hero.text}
+            </p>
 
-            <div {...reveal(320)} className="mt-10 flex items-center gap-4">
-              <div className="flex -space-x-2">
-                {testimonials.slice(0, 3).map((tm) => (
-                  <Avatar key={tm.name} name={tm.name} size="sm" />
-                ))}
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-gold-400 text-ink-950 ring-4 ring-white">
-                  <Icon name="star" className="h-4 w-4" />
-                </span>
-              </div>
-              <p className="text-sm leading-snug text-ink-500">
-                <span className="block font-display text-lg font-semibold text-ink-900">{site.stats[1].value}</span>
-                {h.trustText}
-              </p>
+            <ul {...reveal(220)} className="mt-7 grid max-w-xl gap-3 sm:grid-cols-2">
+              {h.hero.points.map((p) => (
+                <li key={p} className="flex items-center gap-3 text-sm font-medium text-ink-800">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink-900 text-gold-300">
+                    <Icon name="check" className="h-3.5 w-3.5" />
+                  </span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+
+            <div {...reveal(280)} className="mt-9 flex flex-wrap gap-3">
+              <a href={`tel:${site.contact.phoneHref}`} className={buttonClass("ink")}>
+                <Icon name="phone" className="h-4 w-4 text-gold-300" />
+                {site.contact.phone}
+              </a>
+              <a href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className={buttonClass("outline")}>
+                {t.cta.whatsapp}
+                <Icon name="arrowUpRight" className="h-4 w-4" />
+              </a>
             </div>
           </div>
 
-          {/* Composed preview */}
-          <div {...reveal(200)} className="relative mx-auto w-full max-w-md lg:max-w-none" aria-hidden>
-            <div className="relative overflow-hidden rounded-[2rem] bg-ink-900 p-7 text-white shadow-lift sm:p-8">
-              <div className="bg-grid-light absolute inset-0 opacity-60" />
-              <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-500/40 blur-3xl" />
-              <div className="relative">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-gold-300 [html[lang=ta]_&]:tracking-normal">{h.preview.test}</span>
-                  <Icon name="chart" className="h-5 w-5 text-white/50" />
-                </div>
-                <div className="mt-6 flex items-center gap-6">
-                  <div className="relative h-32 w-32 shrink-0">
-                    <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
-                      <circle cx="60" cy="60" r="50" fill="none" stroke="rgb(255 255 255 / 0.1)" strokeWidth="10" />
-                      <circle cx="60" cy="60" r="50" fill="none" stroke="url(#ring)" strokeWidth="10" strokeLinecap="round" strokeDasharray="314" strokeDashoffset="44" />
-                      <defs>
-                        <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0" stopColor="#f7c15a" />
-                          <stop offset="1" stopColor="#3fb8ad" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                    <div className="absolute inset-0 grid place-items-center text-center">
-                      <div>
-                        <p className="font-display text-3xl font-semibold">86</p>
-                        <p className="text-[10px] uppercase tracking-wider text-white/50">/ 100</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex-1 space-y-4">
-                    {[
-                      { label: h.preview.score, value: 86 },
-                      { label: h.preview.accuracy, value: 92 },
-                    ].map((m) => (
-                      <div key={m.label}>
-                        <div className="flex justify-between text-xs text-white/60">
-                          <span>{m.label}</span>
-                          <span className="font-semibold text-white">{m.value}%</span>
-                        </div>
-                        <div className="mt-1.5 h-1.5 rounded-full bg-white/10">
-                          <div className="h-full rounded-full bg-gradient-to-r from-brand-400 to-gold-300" style={{ width: `${m.value}%` }} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="mt-7 flex items-end gap-1.5">
-                  {[40, 55, 48, 65, 60, 78, 86].map((v, i) => (
-                    <div key={i} className={`flex-1 rounded-t-md ${i === 6 ? "bg-gold-300" : "bg-white/15"}`} style={{ height: `${v * 0.7}px` }} />
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="animate-float absolute -left-4 -top-8 w-64 rounded-2xl border border-sand-200 bg-white p-4 shadow-lift sm:-left-10">
-              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-brand-600 [html[lang=ta]_&]:tracking-normal">
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-gold-400 text-ink-950">
-                  <Icon name="play" className="h-2.5 w-2.5" />
-                </span>
-                {h.preview.watching}
+          <div id="enroll" {...reveal(200)} className="relative scroll-mt-32 overflow-hidden rounded-[2rem] border border-sand-200 bg-white shadow-lift">
+            <div className="relative overflow-hidden bg-ink-900 px-6 py-6 text-white sm:px-8">
+              <div className="bg-grid-light absolute inset-0 opacity-60" aria-hidden />
+              <div className="absolute -right-14 -top-14 h-40 w-40 rounded-full bg-gold-400/25 blur-3xl" aria-hidden />
+              <p className="relative text-xs font-semibold uppercase tracking-[0.16em] text-gold-300 [html[lang=ta]_&]:tracking-normal">
+                {h.heroTag} 2026
               </p>
-              <p className="mt-2 font-semibold text-ink-900">{h.preview.lesson}</p>
-              <div className="mt-2.5 h-1 rounded-full bg-sand-200">
-                <div className="h-full w-[62%] rounded-full bg-gradient-to-r from-brand-400 to-gold-400" />
-              </div>
-              <p className="mt-1.5 text-xs text-ink-500">{h.preview.resume}</p>
+              <h2 className="relative mt-1.5 font-display text-2xl font-semibold sm:text-3xl">{h.hero.formTitle}</h2>
+              <p className="relative mt-1.5 text-sm text-white/65">{h.hero.formText}</p>
             </div>
-
-            {featuredAchiever && (
-              <div className="animate-float absolute -bottom-8 -right-2 flex items-center gap-3 rounded-2xl border border-sand-200 bg-white p-3 pr-5 shadow-lift [animation-delay:1.5s] sm:-right-8">
-                <Avatar name={featuredAchiever.name} size="sm" />
-                <div>
-                  <p className="text-sm font-semibold text-ink-900">{featuredAchiever.name}</p>
-                  <p className="flex items-center gap-1 text-xs font-semibold text-gold-600">
-                    <Icon name="check" className="h-3.5 w-3.5" />
-                    {h.preview.selected} · {featuredAchiever.exam}
-                  </p>
-                </div>
-              </div>
-            )}
+            <div className="p-6 sm:p-8">
+              <EnrollForm lang={lang} t={{ form: t.form }} courseOptions={courseOptions(lang)} />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ---------- Exam marquee ---------- */}
-      <div className="mask-fade-x overflow-hidden border-y border-ink-800 bg-ink-950 py-5" aria-hidden>
-        <div className="animate-marquee flex w-max gap-12">
-          {[...exams, ...exams].map((e, i) => (
-            <span key={i} className="flex items-center gap-12 whitespace-nowrap font-display text-xl text-white/80">
-              {e}
-              <Icon name="sparkle" className="h-4 w-4 text-gold-400" />
-            </span>
-          ))}
+      {/* ---------- Exam boards ---------- */}
+      <section className="relative overflow-hidden border-y border-ink-800 bg-ink-950 text-white">
+        <Gopuram className="pointer-events-none absolute -bottom-6 right-4 h-48 w-auto text-white/[0.06] sm:h-60" />
+        <div className="relative mx-auto max-w-6xl px-5 py-10 sm:py-12">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <Eyebrow tone="light">{h.boards.eyebrow}</Eyebrow>
+            <p className="flex items-center gap-2 text-sm text-white/60">
+              <Icon name="pin" className="h-4 w-4 text-gold-300" />
+              {h.boards.from}
+            </p>
+          </div>
+          <ul className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {examBoards.map((b, i) => {
+              const course = courses.find((c) => c.slug === b.course);
+              return (
+                <li key={b.code} {...reveal(i * 60)}>
+                  <Link
+                    href={href(lang, `/courses/${b.course}`)}
+                    className="group flex h-full items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-gold-300/50 hover:bg-white/[0.08]"
+                  >
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-2 border-gold-300/70 text-gold-200 ring-4 ring-gold-300/10 transition group-hover:bg-gold-300 group-hover:text-ink-950">
+                      <Icon name={course?.icon ?? "landmark"} className="h-5 w-5" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-display text-lg font-semibold leading-tight">{b.code}</span>
+                      <span className="mt-0.5 block text-xs leading-snug text-white/55">{b.name[lang]}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-      </div>
+      </section>
 
       {/* ---------- Stats ---------- */}
       <section className="border-b border-sand-200 bg-white">
@@ -217,6 +172,53 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {courses.map((c, i) => (
             <CourseCard key={c.slug} course={c} lang={lang} t={t} index={i} />
+          ))}
+        </div>
+      </Section>
+
+      {/* ---------- Question papers ---------- */}
+      <Section className="bg-white">
+        <SectionHeading
+          eyebrow={t.papers.eyebrow}
+          title={h.papersTitle}
+          subtitle={h.papersSubtitle}
+          action={
+            <Link href={href(lang, "/question-papers")} className={buttonClass("outline", "self-start md:self-auto")}>
+              {t.nav.allPapers}
+              <ArrowIcon />
+            </Link>
+          }
+        />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {paperGroups.map((g, i) => (
+            <article key={g.course.slug} {...reveal(i * 70)} className="flex flex-col rounded-[1.75rem] border border-sand-200 bg-paper p-6 shadow-soft">
+              <div className="flex items-center gap-3">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ink-900 text-gold-300">
+                  <Icon name={g.course.icon} className="h-5 w-5" />
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-semibold leading-tight text-ink-900">{g.course.name[lang]}</h3>
+                  <p className="text-xs text-ink-500">
+                    {g.exams.length} {t.papers.examCount}
+                  </p>
+                </div>
+              </div>
+              <ul className="mt-5 flex-1 divide-y divide-sand-200">
+                {g.exams.slice(0, 4).map((e) => (
+                  <li key={e.id}>
+                    <Link href={href(lang, `/question-papers/${e.id}`)} className="group flex items-center gap-3 py-2.5 text-sm font-medium text-ink-800 hover:text-brand-700">
+                      <Icon name="file" className="h-4 w-4 shrink-0 text-gold-500" />
+                      <span className="flex-1">{e.detail.name[lang]}</span>
+                      <Icon name="arrowRight" className="h-4 w-4 text-ink-300 transition group-hover:translate-x-0.5 group-hover:text-brand-700" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href={`${href(lang, "/question-papers")}#${g.course.slug}`} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-800">
+                {t.papers.open}
+                <Icon name="arrowRight" className="h-4 w-4" />
+              </Link>
+            </article>
           ))}
         </div>
       </Section>

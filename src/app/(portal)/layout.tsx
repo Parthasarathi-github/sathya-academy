@@ -8,7 +8,7 @@ export const viewport: Viewport = { themeColor: "#082429" };
 export const metadata: Metadata = {
   title: { default: `Portal | ${site.name.en}`, template: `%s | ${site.name.en}` },
   robots: { index: false, follow: false },
-  appleWebApp: { capable: true, title: site.name.en.split(" ")[0], statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: site.shortName, statusBarStyle: "default" },
 };
 
 export default function PortalRootLayout({ children }: { children: React.ReactNode }) {

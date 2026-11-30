@@ -1,20 +1,44 @@
 import Link from "next/link";
-import { site } from "@/content/site";
+import { paperGroups } from "@/content/papers";
+import { courses, site } from "@/content/site";
 import { getDictionary } from "@/lib/dictionary";
 import { href, type Locale } from "@/lib/i18n";
 import { Icon } from "./icons";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { MobileMenu, NavLinks } from "./Navigation";
+import { MobileMenu, type NavItem, NavLinks } from "./Navigation";
 import { LogoMark } from "./ui";
 
 export function Header({ lang }: { lang: Locale }) {
   const t = getDictionary(lang);
-  const items = [
+  const items: NavItem[] = [
     { href: href(lang), label: t.nav.home },
-    { href: href(lang, "/about"), label: t.nav.about },
-    { href: href(lang, "/courses"), label: t.nav.courses },
+    {
+      href: href(lang, "/courses"),
+      label: t.nav.courses,
+      children: [
+        ...courses.map((c) => ({
+          href: href(lang, `/courses/${c.slug}`),
+          label: c.name[lang],
+          children: (c.details ?? []).map((d) => ({ href: `${href(lang, `/courses/${c.slug}`)}#${d.id}`, label: shortName(d.name[lang]) })),
+        })),
+        { href: href(lang, "/courses"), label: t.cta.allCourses },
+      ],
+    },
+    {
+      href: href(lang, "/question-papers"),
+      label: t.nav.questionPapers,
+      children: [
+        ...paperGroups.map((g) => ({
+          href: `${href(lang, "/question-papers")}#${g.course.slug}`,
+          label: g.course.name[lang],
+          children: g.exams.map((e) => ({ href: href(lang, `/question-papers/${e.id}`), label: shortName(e.detail.name[lang]) })),
+        })),
+        { href: href(lang, "/question-papers"), label: t.nav.allPapers },
+      ],
+    },
     { href: href(lang, "/results"), label: t.nav.results },
     { href: href(lang, "/contact"), label: t.nav.contact },
+    { href: href(lang, "/about"), label: t.nav.about },
   ];
   const cta = { href: href(lang, "/enroll"), label: t.nav.enroll };
   // Tamil labels are longer, so the full desktop nav needs a wider screen and tighter spacing.
@@ -85,4 +109,9 @@ export function Header({ lang }: { lang: Locale }) {
       </div>
     </header>
   );
+}
+
+/** "SSC CGL — Combined Graduate Level" → "SSC CGL" (keeps menus compact). */
+function shortName(name: string) {
+  return name.split(" — ")[0];
 }
